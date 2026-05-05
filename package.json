@@ -1,0 +1,44 @@
+{
+  "name": "building-complaint-backend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "docs": "apidoc -i . -o docs/ -e node_modules/",
+    "docs:serve": "npx serve docs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cloudinary": "^1.41.3",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.4.1",
+    "express-validator": "^7.3.2",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.6.1",
+    "morgan": "^1.10.1",
+    "multer": "^2.1.1",
+    "multer-storage-cloudinary": "^4.0.0",
+    "nodemailer": "^8.0.7",
+    "socket.io": "^4.8.3"
+  },
+  "devDependencies": {
+    "apidoc": "^1.2.0",
+    "nodemon": "^3.1.14"
+  },
+  "apidoc": {
+    "name": "Building Complaint Management API",
+    "version": "1.0.0",
+    "description": "Full API documentation",
+    "title": "Building Complaint API Docs",
+    "url": "http://localhost:5000",
+    "sampleUrl": "http://localhost:5000"
+  }
+}
