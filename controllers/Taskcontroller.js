@@ -36,7 +36,7 @@ const createTask = async (req, res, next) => {
       return res.status(400).json({ success: false, message: 'Task can only be assigned to staff members' });
     }
 
-    // Validate due date is in the future
+    // Validate due date is in the futures
     if (new Date(dueDate) <= new Date()) {
       return res.status(400).json({ success: false, message: 'Due date must be in the future' });
     }
