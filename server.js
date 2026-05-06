@@ -24,20 +24,26 @@ connectDB();
 
 const app = express();
 const server = http.createServer(app);
+
 const clientUrl = process.env.CLIENT_URL;
 const allowedOrigins = clientUrl
   ? clientUrl.split(',').map((origin) => origin.trim()).filter(Boolean)
   : [];
+
 const corsOrigin = (origin, callback) => {
-  // Allow non-browser clients and same-origin requests.
+  // Allow non-browser clients and same-origin requests
   if (!origin) return callback(null, true);
   if (allowedOrigins.length === 0) return callback(null, true);
   if (allowedOrigins.includes(origin)) return callback(null, true);
   return callback(new Error('Not allowed by CORS'));
 };
 
-// Handle preflight requests explicitly
-app.options('/{*path}', cors({ origin: corsOrigin, credentials: true }));
+const corsOptions = {
+  origin: corsOrigin,
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+};
 
 // Socket.io setup
 const io = new Server(server, {
@@ -56,9 +62,16 @@ app.use((req, res, next) => {
   next();
 });
 
+// ✅ Handle OPTIONS preflight BEFORE helmet and other middleware
+app.options('/{*path}', cors(corsOptions));
+
 // Security & Middleware
-app.use(helmet());
-app.use(cors({ origin: corsOrigin, credentials: true }));
+app.use(
+  helmet({
+    crossOriginResourcePolicy: { policy: 'cross-origin' },
+  })
+);
+app.use(cors(corsOptions));
 app.set('trust proxy', 1);
 app.use(express.json({ limit: '1mb' }));
 app.use(express.urlencoded({ extended: true }));
